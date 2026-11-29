@@ -11,7 +11,7 @@
 }
 
 .order-item-list-card-content {
-    height: 90px;
+    height: 120px;
     width: 90%;
     display: grid;
     grid-template-columns: 1fr 1fr 1.5fr;

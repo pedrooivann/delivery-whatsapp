@@ -1,6 +1,32 @@
 
 
 .order-container {
+
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+    margin-bottom: 30px;
     width: 90%;
-    height: 300px;
+    height: 200px;
+    min-height: 200px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 16px 0  rgba(0,0,0,0.5);
+}
+
+.order-card-info {
+    padding: 20px;
+    flex: 1;
+}
+
+.order-card-items {
+    height: 30%;
+    text-overflow: ellipsis;
+}
+
+.open-order-card-button {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 0 0 12px 12px;
 }

@@ -38,22 +38,7 @@ function CreateOrder ({onCreateOrder}){
 
     const [useClientAddress, setUseClientAddress] = useState(false);
 
-    useEffect(() => {
-        function handleClickOutside(event) {
-            if (
-                clientSearchRef.current &&
-                !clientSearchRef.current.contains(event.target)
-            ) {
-                setIsClientSearchOpen(false);
-            }
-        }
-
-        document.addEventListener("mousedown", handleClickOutside);
-
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, []);
+    
 
     useEffect(() => {
         function handleClickOutside(event) {

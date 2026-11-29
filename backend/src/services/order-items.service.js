@@ -9,12 +9,19 @@ export async function getOrderItem (id, id_orders){
     return result.rows[0];
 };
 
-export async function getOrderItems(id_orders){
+export async function getOrderItems(id_orders) {
     const result = await pool.query(
-        `SELECT * FROM order_items
-        WHERE id_orders = $1;`,
+        `SELECT
+            oi.*,
+            product.name AS product_name,
+            product.description AS product_description
+        FROM order_items AS oi
+        INNER JOIN product
+            ON product.id = oi.id_product
+        WHERE oi.id_orders = $1;`,
         [id_orders]
     );
+
     return result.rows;
 };
 

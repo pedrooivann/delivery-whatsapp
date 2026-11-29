@@ -22,7 +22,6 @@ function Orders (){
 
     const [orders, setOrders] = useState([]);
 
-    console.log(orders)
 
     useEffect(()=>{
         async function loadOrders (){

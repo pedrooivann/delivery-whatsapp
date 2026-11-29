@@ -1,0 +1,78 @@
+
+.order-info-overlay {
+    border: 1px solid yellow;
+}
+.order-info-container {
+    margin: 0 auto 50px auto ;
+    display: flex;
+    flex-direction: column;
+    width: 550px;
+    max-width: 90vw;
+    background: var(--bg-color);
+    border-radius: 10px;
+}
+
+.order-info-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 8px;
+}
+
+.order-info-form h2 {
+    margin-bottom: 10px;
+}
+
+.order-info-form h3 {
+    margin: 5px 0 0;
+}
+
+.order-info-form input,
+.order-info-form textarea,
+.order-info-form select {
+    width: 100%;
+}
+
+.order-info-form textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.order-info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.order-info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.order-info-item:last-child {
+    border-bottom: none;
+}
+
+.order-info-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 25px;
+}
+
+.order-info-buttons button {
+    min-width: 75px;
+}
+
+.order-trash-icon {
+    width: 35px;
+    height: 35px;
+}

@@ -2,17 +2,32 @@ import pool from "../database/database.js";
 
 export async function getOrders (){
     const result = await pool.query(
-        `SELECT * FROM orders;`
+        `SELECT 
+            orders.*,
+            client.name AS client_name,
+            client.telephone AS client_telephone
+        FROM orders
+        INNER JOIN client
+            ON orders.id_client = client.id
+        ORDER BY orders.id DESC;`
     );
+
     return result.rows;
 };
 
 export async function getOrder (id) {
     const result = await pool.query(
-        `SELECT * FROM orders
-        WHERE id = $1`,
+        `SELECT 
+            orders.*,
+            client.name AS client_name,
+            client.telephone AS client_telephone
+        FROM orders
+        INNER JOIN client
+            ON orders.id_client = client.id
+        WHERE orders.id = $1;`,
         [id]
     );
+
     return result.rows[0];
 };
 

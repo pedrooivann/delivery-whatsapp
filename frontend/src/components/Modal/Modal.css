@@ -28,8 +28,9 @@
 
     margin: 0 auto;
     padding-bottom: 50px;
-}
+    box-sizing: border-box;
 
+}
 .modal-header {
     color: var(--text-secondary);
     padding-left: 30px;

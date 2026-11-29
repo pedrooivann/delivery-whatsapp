@@ -11,6 +11,7 @@
 }
 
 .order-column {
+    overflow-y: auto;
     border-radius: 7px;
     padding-top: 10px;
     display: flex;
@@ -19,6 +20,7 @@
     color: var(--text-primary);
     margin: 40px auto 0 auto;
     min-width: 300px;
-    height: 200px;
+    max-height: calc(100vh / 1.5);
+    min-height: 200px;
     background-color: color-mix(in srgb, var(--bg-secondary) 50%, transparent);;
 }
