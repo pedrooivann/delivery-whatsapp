@@ -42,6 +42,7 @@ export async function createOrder(
         delivery_reference
     ) {
     try {
+        
         const response = await fetch (`${API_URL}/orders`, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
@@ -85,77 +86,25 @@ export async function deleteOrder (id) {
     }
 }
 
-export async function updateOrderAddress(
-        id,
-        delivery_address, 
-        delivery_neighborhood, 
-        delivery_reference
-    ) {
-    
+export async function updateOrder(id, updatedData) {
     try {
-        const response = await fetch(`${API_URL}/orders/${id}/address`, {
+        const response = await fetch(`${API_URL}/orders/${id}`, {
             method: "PATCH",
-            headers: {"Content-Type":"application/json"},
-            body: JSON.stringify({
-                delivery_address, 
-                delivery_neighborhood, 
-                delivery_reference
-            })
-        } )
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(updatedData)
+        });
 
-        if(!response.ok){
-            throw new Error ("Couldn't update Order address")
-        }
-
-        const data = await response.json()
-        return data;
-    } catch (e) {
-        console.error(e)
-        throw e; 
-    }
-}
-
-export async function updateOrderNotes(id, notes){
-    try {
-        const response = await fetch(`${API_URL}/orders/${id}/notes`, {
-            method: "PATCH",
-            headers: {"Content-Type":"application/json"},
-            body: JSON.stringify({
-                notes
-            })
-        })
-
-        if(!response.ok){
-            throw new Error ("Couldn't update Order notes")
-        }
-
-        const data = await response.json();
-        return data;
-    } catch (e) {
-        console.error(e)
-        throw e; 
-    }
-}
-
-export async function updateOrderStatus (id, order_status){
-    try {
-        const response = await fetch (`${API_URL}/orders/${id}/status`, {
-            method: "PATCH",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({
-                order_status
-            })
-        })
-        
-        if(!response.ok){
-            throw new Error ("Coundn't update Order status")
+        if (!response.ok) {
+            throw new Error("Couldn't update order");
         }
 
         const data = await response.json();
         return data;
 
     } catch (e) {
-        console.error(e)
-        throw e; 
+        console.error(e);
+        throw e;
     }
 }

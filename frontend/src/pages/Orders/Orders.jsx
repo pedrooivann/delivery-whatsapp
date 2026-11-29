@@ -4,13 +4,10 @@ import OrderSearchBar from "../../components/Orders/OrderSearchBar/OrderSearchBa
 import OrderList from "../../components/Orders/OrderList/OrderList.jsx"
 
 import {
-    getOrder,
     getOrders,
     createOrder,
     deleteOrder,
-    updateOrderAddress,
-    updateOrderNotes,
-    updateOrderStatus
+    updateOrder
 } from './../../services/orderService.js';
 
 
@@ -73,47 +70,26 @@ function Orders (){
         }
     }
 
-    async function handleUpdateOrderAddress (
-        id, 
-        delivery_address, 
-        delivery_neighborhood, 
-        delivery_reference
-    ){
+
+    async function handleUpdateOrder(id, updatedData) {
         try {
-            const updatedAddress = await updateOrderAddress(
-                id, 
-                delivery_address, 
-                delivery_neighborhood, 
-                delivery_reference
-            )
+            const data = await updateOrder(id, updatedData);
 
-            setOrders(prev=> prev.map(order => order.id === id? updatedAddress.order : order))
+            setOrders(prev =>
+                prev.map(order =>
+                    order.id === id ? data.order : order
+                )
+            );
 
-        } catch (e) {
-            console.error(e)
+            return data.order;
+
+        } catch (error) {
+            console.error(error);
+            throw error;
         }
     }
 
-    async function handleUpdateOrderNotes (id, notes){
-        try {
-            const updatedNotes = await updateOrderNotes(id, notes);
 
-            setOrders(prev => prev.map(order=> order.id === id? updatedNotes.order : order))
-        
-        } catch (e) {
-            console.error(e);    
-        }
-    }
-
-    async function handleUpdateOrderStatus (id, order_status){
-        try {
-            const updatedStatus = await updateOrderStatus(id, order_status)
-
-            setOrders(prev => prev.map(order=> order.id === updatedNotes.id? updatedNotes.order : order))
-        } catch (e) {
-            console.error(e)
-        }
-    }
     return (
         <>  
             <div className="outer-layout">
@@ -130,6 +106,8 @@ function Orders (){
 
                         <OrderList
                             orders={orders}
+                            onUpdate={handleUpdateOrder}
+                            onDelete={handleDeleteOrder}
                             />
 
                         </div>

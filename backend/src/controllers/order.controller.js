@@ -14,9 +14,7 @@ import {
     getOrder,
     createOrder,
     deleteOrder,
-    updateOrderAddress,
-    updateOrderStatus,
-    updateOrderNotes
+    updateOrder
 } from "../services/order.service.js";
 
 export async function getOrdersController(req, res) {
@@ -188,24 +186,27 @@ export async function deleteOrderController (req, res) {
 
 }
 
-export async function updateOrderAddressController (req, res){
+
+export async function updateOrderController(req, res) {
     const id = Number(req.params.id);
 
-    const { 
-        delivery_address, 
-        delivery_neighborhood, 
-        delivery_reference} = req.body
-
+    const {
+        delivery_address,
+        delivery_neighborhood,
+        delivery_reference,
+        notes,
+        order_status
+    } = req.body;
 
     if (!Number.isInteger(id) || id <= 0) {
         return res.status(400).json({
-            message: "Invalid ID"
+            message: "Invalid order ID"
         });
     }
 
     if (
-        typeof delivery_address !== 'string' ||
-        delivery_address.trim() === ''
+        typeof delivery_address !== "string" ||
+        delivery_address.trim() === ""
     ) {
         return res.status(400).json({
             message: "A valid delivery address is required"
@@ -213,120 +214,60 @@ export async function updateOrderAddressController (req, res){
     }
 
     if (
-        typeof delivery_neighborhood !== 'string' ||
-        delivery_neighborhood.trim() === ''
+        typeof delivery_neighborhood !== "string" ||
+        delivery_neighborhood.trim() === ""
     ) {
         return res.status(400).json({
             message: "A valid neighborhood is required"
         });
     }
 
-    if (
-        delivery_reference != null &&
-        typeof delivery_reference !== 'string'
-    ) {
+    if (delivery_reference != null && typeof delivery_reference !== "string") {
         return res.status(400).json({
             message: "Delivery reference must be a string"
         });
     }
 
-    try {
-        const editedAddress = await updateOrderAddress(
-            id, 
-            delivery_address, 
-            delivery_neighborhood, 
-            delivery_reference
-        )
-
-        if(!editedAddress){
-            return res.status(404).json({
-                message: "Order not found"
-            })
-        }
-
-        return res.status(200).json({order: editedAddress});
-    } catch (e) {
-        console.error(e)
-        return res.status(500).json({
-            message: "Internal Server Error"
-        })
-    }
-}
-
-export async function updateOrderNotesController (req, res) {
-
-    const id = Number(req.params.id)
-    const notes = req.body.notes
-
-    if (!Number.isInteger(id) || id <= 0) {
-        return res.status(400).json({
-            message: "Invalid ID"
-        });
-    }
-
-    if (notes != null && typeof notes !== 'string') {
+    if (notes != null && typeof notes !== "string") {
         return res.status(400).json({
             message: "Notes must be a string"
         });
     }
 
-    try {
-        const editedNotes = await updateOrderNotes(id, notes)
-
-        if(!editedNotes){
-            return res.status(404).json({
-                message: "Order not found"
-            })
-        }
-
-        return res.status(200).json({
-            order: editedNotes
-        })
-
-    } catch (e) {
-        console.error(e)
-        return res.status(500).json({
-            message: "Internal Server Error"
-        })
-    }
-}
-
-export async function updateOrderStatusController (req, res) {
-    const id = Number(req.params.id)
-    const order_status = req.body.order_status
-
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Object.values(orderStatus).includes(order_status)) {
         return res.status(400).json({
-            message: "Invalid ID"
+            message: "Invalid order status"
         });
     }
 
-    if( typeof order_status !== "string" ||
-        !Object.values(orderStatus).includes(order_status)
-    ){
-        return res.status(400).json({
-            message: "Invalid order status"
-        })
-    }
-
-
     try {
-        const editedStatus = await updateOrderStatus(id, order_status);
+        const editedOrder = await updateOrder(
+            id,
+            delivery_address,
+            delivery_neighborhood,
+            delivery_reference,
+            notes,
+            order_status
+        );
 
-        if(!editedStatus){
+        if (!editedOrder) {
             return res.status(404).json({
                 message: "Order not found"
-            })
+            });
         }
 
+        const updatedOrder = await getOrder(id);
+
         return res.status(200).json({
-            order: editedStatus
-        })
+            order: updatedOrder
+        });
+
     } catch (e) {
-        console.error(e)
+        console.error(e);
+
         return res.status(500).json({
             message: "Internal Server Error"
-        })
+        });
     }
 }
 

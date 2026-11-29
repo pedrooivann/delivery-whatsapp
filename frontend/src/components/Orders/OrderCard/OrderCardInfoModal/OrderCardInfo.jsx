@@ -1,4 +1,8 @@
 import OrderItemListCard from '../../OrderItemListCard/OrderItemListCard';
+import OrderItemListInfoModal from '../../OrderItemListCard/OrderItemListInfoModal/OrderItemListInfoModal';
+
+import { createOrderItemsService } from '../../../../services/order-itemsService';
+
 import { useState } from 'react';
 import { Trash } from 'lucide-react';
 import './OrderCardInfoModal.css';
@@ -6,29 +10,51 @@ import './OrderCardInfoModal.css';
 /*TESTE*/
 import { useEffect, useRef } from 'react';
 import { getProducts } from '../../../../services/productsService';
-import { updateOrderItemAmountService, deleteOrderItemService } from '../../../../services/order-itemsService';
+
+import { updateOrderItemService } from '../../../../services/order-itemsService';
+
 /*TESTE*/
 
 
-function OrderCardInfoModal({
-    order,
-    items,
-    onClose,
-    onUpdate,
-    onDelete
-}) {
+function OrderCardInfo({
+        onRefreshItems,
+        order,
+        items,
+        onClose,
+        onUpdate,
+        onDelete
+    }) {
 
-    /*TESTE*/
+    /*Update data (STATES)*/
+
+    /*Modals*/
+    
+
+    
         const productSearchRef = useRef(null);
 
-        const [isProductModalOpen, setIsProductModalOpen] = useState(false)
+        const [isProductModalOpen, setIsProductModalOpen] = useState(false);
+
         const [products, setProducts] = useState([]);
-        const [productList, setProductList] = useState([]);
+
+        const [productList, setProductList] = useState([]); /*Lista carrinho de compras*/
+
 
         const [searchProduct, setSearchProduct] = useState('');
         const [selectedProduct, setSelectedProduct] = useState(null);
         const [productAmount, setProductAmount] = useState(1);
         const [isProductSearchOpen, setIsProductSearchOpen] = useState(false);
+
+
+        const [isEditing, setIsEditing] = useState(false);
+
+        
+        const [address, setAddress] = useState(order.delivery_address || '');
+        const [neighborhood, setNeighborhood] = useState(order.delivery_neighborhood || '');
+        const [reference, setReference] = useState(order.delivery_reference || '');
+        const [notes, setNotes] = useState(order.notes || '');
+        const [status, setStatus] = useState(order.order_status);
+
 
         useEffect(() => {
             setProductList(items.map(item => ({
@@ -103,27 +129,45 @@ function OrderCardInfoModal({
 
 
 
-    const [isEditing, setIsEditing] = useState(false);
-
-    const [address, setAddress] = useState(order.delivery_address || '');
-    const [neighborhood, setNeighborhood] = useState(order.delivery_neighborhood || '');
-    const [reference, setReference] = useState(order.delivery_reference || '');
-    const [notes, setNotes] = useState(order.notes || '');
-    const [status, setStatus] = useState(order.order_status);
-
+    
+    
     async function handleOrderSubmit(e) {
         e.preventDefault();
 
-        await onUpdate(order.id, {
-            delivery_address: address,
-            delivery_neighborhood: neighborhood,
-            delivery_reference: reference,
-            notes,
-            order_status: status
-        });
+        try {
+            // Atualiza os dados gerais do pedido
+            await onUpdate(order.id, {
+                delivery_address: address,
+                delivery_neighborhood: neighborhood,
+                delivery_reference: reference,
+                notes,
+                order_status: status
+            });
 
-        onClose();
+            // Seleciona somente os itens que ainda não foram salvos
+            const newItems = productList
+                .filter(item => item.isNew)
+                .map(item => ({
+                    id_product: item.id_product,
+                    amount: Number(item.amount)
+                }));
+
+            // Salva os novos itens
+            if (newItems.length > 0) {
+                await createOrderItemsService(order.id, newItems);
+            }
+
+            // Atualiza a lista de itens
+            await onRefreshItems();
+
+            setIsEditing(false);
+            onClose();
+
+        } catch (error) {
+            console.error("Error updating order:", error);
+        }
     }
+
 
     function handleCancel() {
         setAddress(order.delivery_address || '');
@@ -134,7 +178,35 @@ function OrderCardInfoModal({
         setIsEditing(false);
     }
 
+    async function handleUpdateOrderItem(updatedItem) {
+        if (updatedItem.isNew) {
+            setProductList(prev =>
+                prev.map(item =>
+                    item.localItemID === updatedItem.localItemID
+                        ? updatedItem
+                        : item
+                )
+            );
+            return;
+        }
+
+        try {
+            await updateOrderItemService(
+                order.id,
+                updatedItem.id,
+                updatedItem
+            );
+
+            await onRefreshItems();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+
     return (
+        <>
+            
             <div className="order-info-container">
 
                 <form
@@ -228,7 +300,7 @@ function OrderCardInfoModal({
                                         setIsProductSearchOpen(true);
                                         setSelectedProduct(null);
                                     }}
-                                    className="general-input order-item-searchbar"
+                                    className={isEditing ? 'general-select' : 'general-info-input'}
                                 />
 
                                 <div className="result-container" ref={productSearchRef}>
@@ -257,16 +329,18 @@ function OrderCardInfoModal({
                             </div>
 
                             <input
+                                disabled ={!isEditing}
                                 placeholder="Amount..."
                                 type="number"
                                 min="1"
                                 step="1"
                                 value={productAmount}
                                 onChange={e => setProductAmount(e.target.value)}
-                                className="general-input order-item-amount-input"
+                                className={isEditing ? 'general-select' : 'general-info-input'}
                             />
 
                             <button
+                                disabled={!isEditing}
                                 type="button"
                                 onClick={handleInsertItemList}
                                 className="general-button general-commit-button order-create-item-button"
@@ -280,9 +354,11 @@ function OrderCardInfoModal({
 
                             {productList.map((item) => (
                                 <OrderItemListCard
+                                    onUpdateOrderItem={handleUpdateOrderItem}
                                     key={item.id ?? item.localItemID}
-                                    item={item}
-                                    setIsProductModalOpen={setIsProductModalOpen}
+                                    item={item} /*item é o Order Item Individual no carrinho*/
+                                    products={products} /*Pra products searchbar funcionar*/
+                                    canEdit={isEditing}
                                 />
                             ))}
 
@@ -309,7 +385,10 @@ function OrderCardInfoModal({
                             <button
                                 type="button"
                                 className="general-trash-button"
-                                onClick={() => onDelete(order.id)}
+                                onClick={async () => {
+                                    await onDelete(order.id);
+                                    onClose();
+                                }}
                             >
                                 <Trash className='
                                 trash-icon 
@@ -349,7 +428,7 @@ function OrderCardInfoModal({
                 </div>
 
             </div>
-    );
+  </>  );
 }
 
-export default OrderCardInfoModal;
+export default OrderCardInfo;

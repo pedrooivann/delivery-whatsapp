@@ -23,7 +23,6 @@ function CreateOrder ({onCreateOrder}){
     const [deliveryAddress, setDeliveryAddress] = useState("");
     const [deliveryNeighborhood, setDeliveryNeighborhood] = useState("");
     const [deliveryReference, setDeliveryReference] = useState("");
-    
     const [notes, setNotes] = useState('')
 
     const clientSearchRef = useRef(null);
@@ -112,6 +111,7 @@ function CreateOrder ({onCreateOrder}){
         }
 
         try {
+            
             const newOrder = await onCreateOrder(
                 selectedClient.id,
                 "whatsapp_manual",
@@ -146,6 +146,16 @@ function CreateOrder ({onCreateOrder}){
         return total;
     }
 
+    function handleUpdateOrderItem(updatedItem) {
+        setProductList(prev =>
+            prev.map(item =>
+                item.localItemID === updatedItem.localItemID
+                    ? updatedItem
+                    : item
+            )
+        );
+    }
+
 
     function handleInsertItemList() {
         if (!selectedProduct || productAmount <= 0) return;
@@ -170,17 +180,17 @@ function CreateOrder ({onCreateOrder}){
     
 
     function handleUseClientAddress(checked) {
-    setUseClientAddress(checked);
+        setUseClientAddress(checked);
 
-    if (checked && selectedClient) {
-        setDeliveryAddress(selectedClient.address_line1);
-        setDeliveryNeighborhood(selectedClient.neighborhood);
-        setDeliveryReference(selectedClient.address_line2);
-    } else {
-        setDeliveryAddress("");
-        setDeliveryNeighborhood("");
-        setDeliveryReference("");
-    }
+        if (checked && selectedClient) {
+            setDeliveryAddress(selectedClient.address_line1);
+            setDeliveryNeighborhood(selectedClient.neighborhood);
+            setDeliveryReference(selectedClient.address_line2);
+        } else {
+            setDeliveryAddress("");
+            setDeliveryNeighborhood("");
+            setDeliveryReference("");
+        }
     }
 
     return(
@@ -346,7 +356,9 @@ function CreateOrder ({onCreateOrder}){
                             <OrderItemListCard 
                                 key={item.localItemID}
                                 item={item}
-                                setIsProductModalOpen={setIsProductModalOpen}/>
+                                products={products}
+                                onUpdateOrderItem={handleUpdateOrderItem}
+                                canEdit={true}/>
                         ))}
 
                 </div>

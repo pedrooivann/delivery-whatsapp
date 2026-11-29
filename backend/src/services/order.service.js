@@ -76,42 +76,35 @@ export async function deleteOrder (id) {
     return result.rows[0];
 };
 
-
-export async function updateOrderStatus (id, order_status) {
+export async function updateOrder(
+    id,
+    delivery_address,
+    delivery_neighborhood,
+    delivery_reference,
+    notes,
+    order_status
+) {
     const result = await pool.query(
         `UPDATE orders
-        SET order_status= $2
-        WHERE id= $1
-        RETURNING *;`,
-        [id, order_status]
-    );
-    return result.rows[0];
-};
-
-export async function updateOrderAddress (id, delivery_address, delivery_neighborhood, delivery_reference) {
-    const result = await pool.query(
-        `UPDATE orders
-        SET 
-        delivery_address= $2, 
-        delivery_neighborhood= $3, 
-        delivery_reference = $4
-        WHERE id= $1
-        RETURNING *;`,
-        [id, delivery_address, delivery_neighborhood, delivery_reference]
-    );
-    return result.rows[0];
-};
-
-
-export async function updateOrderNotes (id, notes){
-    const result = await pool.query(
-        `UPDATE orders
-        SET notes = $2
+        SET
+            delivery_address = $2,
+            delivery_neighborhood = $3,
+            delivery_reference = $4,
+            notes = $5,
+            order_status = $6
         WHERE id = $1
         RETURNING *;`,
-        [id, notes]
-    )
-    return result.rows[0]
+        [
+            id,
+            delivery_address,
+            delivery_neighborhood,
+            delivery_reference,
+            notes,
+            order_status
+        ]
+    );
+
+    return result.rows[0];
 }
 
 //Calcula variavel total

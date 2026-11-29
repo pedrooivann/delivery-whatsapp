@@ -2,7 +2,7 @@ import { orderStatus } from '../../../../../backend/src/models/Order.js';
 import OrderCard from './../OrderCard/OrderCard.jsx'
 import './OrderList.css'
 
-function OrderList ({orders}){
+function OrderList ({orders, onDelete, onUpdate}){
 
     const orderColumns = [
         {title: "New", status: orderStatus.NEW},
@@ -31,7 +31,11 @@ function OrderList ({orders}){
                     {orders
                     .filter(order=> order.order_status === column.status)
                     .map(order=>(
-                        <OrderCard order={order} key={order.id}/>
+                        <OrderCard 
+                            onDelete={onDelete}
+                            onUpdate={onUpdate}
+                            order={order} 
+                            key={order.id}/>
                     ))}
                 </div>
         ))}

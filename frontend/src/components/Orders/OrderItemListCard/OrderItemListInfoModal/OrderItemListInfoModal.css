@@ -1,0 +1,8 @@
+.item-list-info-container {
+    padding-top: 30px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 5fr 1fr;
+    gap: 20px;
+    width: 80%;
+}

@@ -3,24 +3,26 @@ import './OrderCard.css'
 import { getOrderItemsService } from '../../../services/order-itemsService';
 import OrderCardInfoModal from './OrderCardInfoModal/OrderCardInfoModal';
 
-function OrderCard ({order}){
+function OrderCard ({order, onUpdate, onDelete}){
 
     const [items, setItems] = useState([])
     const [isModalOpen, setIsModalOpen] = useState(false)
 
-    console.log("ITEMS", items)
 
-    useEffect(()=>{
-        async function loadItems(){
-            try {
-                const data = await getOrderItemsService(order.id)
-                console.log("DATA", data)
-                setItems(data)
-            } catch (e) {
-                console.error(e)
-            }
-        } loadItems()
-    }, [order.id])
+
+    async function loadItems() {
+        try {
+            const data = await getOrderItemsService(order.id);
+            
+            setItems(data);
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    useEffect(() => {
+        loadItems();
+    }, [order.id]);
 
 
     
@@ -29,9 +31,12 @@ function OrderCard ({order}){
         <>
         
         {isModalOpen && <OrderCardInfoModal 
+            onDelete={onDelete}
+            onUpdate={onUpdate}
             onClose={()=>setIsModalOpen(false)}
             order={order}
-            items={items}/>}
+            items={items}
+            onRefreshItems={loadItems}/>}
         
         <div className="order-container">
             <div className='order-card-info'>
