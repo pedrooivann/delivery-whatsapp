@@ -1,4 +1,3 @@
-
 {
   "name": "projeto-zika",
   "version": "1.0.0",
@@ -14,7 +13,9 @@
     "dotenv": "^18.0.0",
     "express": "^5.2.1",
     "mongoose": "^9.13.1",
-    "pg": "^8.23.0"
+    "pg": "^8.23.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
