@@ -17,10 +17,15 @@ import clientRoutes from "./routes/clients.router.js";
 const app = express();
 const PORT = process.env.PORT || 8080;
 
-app.use(cors({
-    origin: "http://localhost:5173"
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://delivery-whatsapp-lovat.vercel.app"
+];
 
-}))
+app.use(cors({
+    origin: allowedOrigins
+}));
+
 app.use(express.json());
 
 app.use("/products", productRoutes);
