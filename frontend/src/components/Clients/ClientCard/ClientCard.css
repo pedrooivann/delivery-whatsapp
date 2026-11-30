@@ -71,20 +71,3 @@
     stroke: var(--text-primary);
     
 }
-
-@media screen and (max-width: 768px){
-
-    
-    .client-card {
-        padding: 0px 25px;
-    }
-
-    .personal-info {
-
-        grid-template-columns: 1fr;
-    }
-
-    .address-div {
-        display: none
-    }
-};
