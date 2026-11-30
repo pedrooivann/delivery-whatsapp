@@ -1,0 +1,99 @@
+.feedback-modal {
+    width: 100%;
+}
+
+.feedback-info {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 70%;
+    min-width: 320px;
+}
+
+.feedback-info h2 {
+    color: var(--text-primary);
+    font-size: 22px;
+}
+
+.feedback-info-order {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.feedback-info-order strong {
+    color: var(--text-primary);
+}
+
+.feedback-info-order span {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.feedback-form label {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.feedback-form-actions button {
+    width: 70px;
+}
+.feedback-delete-button {
+    width: 35px;
+    height: 35px;
+}
+.feedback-delete-button-icon {
+    width: 35px;
+    height: 35px;
+}
+
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+    border-color: #2563eb;
+}
+
+.feedback-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.feedback-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.feedback-rating button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.feedback-rating button:hover {
+    transform: scale(1.12);
+}
+
+.feedback-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+

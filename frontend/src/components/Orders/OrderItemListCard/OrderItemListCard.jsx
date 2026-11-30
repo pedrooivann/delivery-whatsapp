@@ -5,9 +5,6 @@ import './OrderItemListCard.css';
 
 function OrderItemListCard({item, products, canEdit, onUpdateOrderItem }) {
 
-    console.log("CARD - PRODUCTS:", products);
-    console.log("CARD - UPDATE:", onUpdateOrderItem);
-
     const [isProductModalOpen, setIsProductModalOpen] = useState(false);
 
     return (

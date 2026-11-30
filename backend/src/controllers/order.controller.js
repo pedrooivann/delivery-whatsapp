@@ -1,4 +1,8 @@
 import {
+    createOrderHistory
+} from '../services/orderHistory.service.js';
+
+import {
     getDeliveryFee
 } from '../services/order-settings.service.js'
 
@@ -145,7 +149,16 @@ export async function createOrderController(req, res) {
             delivery_reference,
             deliveryFee
         );
+        
+        //TEST
 
+        await createOrderHistory({
+            orderId: createdOrder.id,
+            eventType: 'new',
+            description: 'Order created.'
+        });
+        //TEST
+        
         return res.status(201).json({ 
             order: createdOrder });
 
@@ -241,7 +254,18 @@ export async function updateOrderController(req, res) {
     }
 
     try {
-        const editedOrder = await updateOrder(
+        // Get the current order before updating it
+        const currentOrder = await getOrder(id);
+
+        if (!currentOrder) {
+            return res.status(404).json({
+                message: "Order not found"
+            });
+        }
+
+        const previousStatus = currentOrder.order_status;
+
+        await updateOrder(
             id,
             delivery_address,
             delivery_neighborhood,
@@ -250,9 +274,12 @@ export async function updateOrderController(req, res) {
             order_status
         );
 
-        if (!editedOrder) {
-            return res.status(404).json({
-                message: "Order not found"
+        // Check whether the order reached a final status
+        if (previousStatus !== order_status) {
+            await createOrderHistory({
+                orderId: Number(id),
+                eventType: order_status,
+                description: `Order status changed from ${previousStatus} to ${order_status}.`
             });
         }
 

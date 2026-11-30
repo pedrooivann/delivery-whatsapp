@@ -52,7 +52,9 @@ textarea {
     border-radius: 10px;
 }
 
-
+.container-title {
+    color: var(--text-primary);
+}
 
 
 .light {

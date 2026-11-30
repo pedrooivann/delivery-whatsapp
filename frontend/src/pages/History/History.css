@@ -1,0 +1,234 @@
+.history-general-container,
+.feedback-general-container {
+    flex-shrink: 0;
+    margin-top: 50px;
+    width: 80%;
+    height: auto;
+    min-height: 200px;
+    max-height: 600px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border: none;
+    border-bottom: 5px solid var(--bg-secondary);
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+
+
+.feedback-general-container {
+    width: 80%;
+    padding: 20px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.feedback-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.feedback-count {
+    color: var(--text-secondary);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* LISTA DE FEEDBACKS */
+
+.feedback-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.feedback-content .history-empty {
+    padding: 20px 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ÁREA DE ADICIONAR FEEDBACK */
+
+.feedback-add-section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+}
+
+.feedback-add-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.feedback-add-header h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.feedback-add-header p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* BOTÃO ADD FEEDBACK */
+
+.feedback-add-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.feedback-add-toggle:hover {
+    background: var(--bg-secondary);
+}
+
+.feedback-add-toggle.active {
+    background: var(--bg-secondary);
+}
+
+/* BUSCA */
+
+.feedback-add-content {
+    margin-top: 16px;
+}
+
+.feedback-searchbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    color: var(--text-secondary);
+}
+
+.feedback-searchbar input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.feedback-searchbar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* PEDIDOS PENDENTES */
+
+.feedback-pending-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.feedback-pending-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.feedback-pending-card:hover {
+    background: var(--bg-secondary);
+}
+
+.feedback-pending-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+
+.feedback-pending-info strong {
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.feedback-pending-name {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.feedback-pending-phone {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    .feedback-general-container {
+        padding: 14px;
+    }
+
+    .feedback-add-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .feedback-add-toggle {
+        width: 100%;
+    }
+
+    .feedback-pending-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .feedback-pending-info {
+        gap: 8px;
+    }
+}

@@ -19,6 +19,10 @@ function Sidebar (){
                 <Link to="/clients">
                     <button>Clients</button>
                 </Link>
+
+                <Link to="/history">
+                    <button>History</button>
+                </Link>
             </aside>
         </div>
 

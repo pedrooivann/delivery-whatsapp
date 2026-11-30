@@ -1,0 +1,216 @@
+
+/* History General */
+
+.history-general-container {
+    width: 50%;
+    min-height: 0;
+    flex-shrink: 0;
+    height: 600px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    overflow: hidden;
+}
+
+/* History Searchbar */
+.history-searchbar {
+    flex-shrink: 0;
+    width: 100%;
+    height: 50px;
+    min-height: 50px;
+    flex-shrink: 0;
+
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.history-searchbar:focus-within {
+    border-color: var(--text-secondary);
+}
+
+.history-searchbar input {
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.history-searchbar input::placeholder {
+    color: var(--text-secondary);
+}
+
+.history-searchbar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.history-searchbar button:hover {
+    color: var(--text-primary);
+}
+
+/* History Content */
+
+.history-content {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.history-empty {
+    padding: 30px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+/* History Card */
+
+.history-card {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease;
+}
+
+.history-card:hover {
+    border-color: var(--text-secondary);
+}
+
+.history-card strong {
+    color: var(--text-primary);
+    min-width: 55px;
+    font-size: 16px;
+}
+
+.history-card-client {
+    flex: 1;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.history-card-status {
+    min-width: 130px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.history-card-status.new {
+    color: #64748b;
+}
+
+.history-card-status.confirmed {
+    color: #3b82f6;
+}
+
+.history-card-status.preparing {
+    color: #eab308;
+}
+
+.history-card-status.ready {
+    color: #a855f7;
+}
+
+.history-card-status.out_for_delivery {
+    color: #06b6d4;
+}
+
+.history-card-status.delivered {
+    color: #22c55e;
+}
+
+.history-card-status.canceled {
+    color: #ef4444;
+}
+
+.history-card-date {
+    color: var(--text-secondary);
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+/* Delete Button */
+
+.history-card-delete {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #ef4444;
+
+    cursor: pointer;
+    opacity: 0;
+
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.history-card:hover .history-card-delete {
+    opacity: 1;
+}
+
+.history-card-delete:hover {
+    background: rgba(239, 68, 68, 0.12);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .history-card {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .history-card strong,
+    .history-card-client,
+    .history-card-date {
+        font-size: 15px;
+    }
+
+    .history-card-status {
+        min-width: auto;
+    }
+}

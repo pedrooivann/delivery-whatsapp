@@ -1,5 +1,12 @@
+//Pro mongo funfa
+import orderHistoryRoutes from "./routes/orderHistory.routes.js";
+import orderFeedbackRoutes from "./routes/orderFeedback.routes.js";
+import 'dotenv/config';
+import { connectMongoDB } from './config/mongodb.js';
 
+//evita conflito
 import cors from 'cors';
+
 import express from "express";
 import productRoutes from "./routes/products.routes.js";
 import categoryRoutes from "./routes/categories.routes.js"
@@ -22,6 +29,16 @@ app.use("/orders", orderRoutes);
 app.use("/clients", clientRoutes);
 app.use("/orders/:id_order/items", orderItemsRoutes);
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+//Rotas do mongo
+app.use("/order-history", orderHistoryRoutes);
+app.use("/order-feedback", orderFeedbackRoutes);
+
+async function startServer() {
+    await connectMongoDB();
+
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}
+
+startServer();
